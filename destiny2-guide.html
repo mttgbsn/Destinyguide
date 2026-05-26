@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny 2 — New Guardian Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,200;0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c8a84b;--blue:#4fc3f7;--red:#ef5350;--green:#66bb6a;--purple:#ab47bc;
+  --bg:#0a0c10;--bg2:#0f1318;--bg3:#151a22;--bg4:#1c2330;
+  --border:rgba(200,168,75,0.25);--text:#c8cdd8;--dim:#6b7280;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;min-height:100vh}
+.app{min-height:100vh;background:var(--bg);background-image:radial-gradient(ellipse at 20% 0%,rgba(76,194,255,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(200,168,75,.05) 0%,transparent 50%)}
+.header{background:linear-gradient(180deg,rgba(10,12,16,.98),rgba(15,19,24,.95));border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 0}
+.logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-shadow:0 0 20px rgba(200,168,75,.4);flex-shrink:0}
+.logo span{color:var(--blue)}
+.tagline{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-left:1px solid var(--border);padding-left:16px;font-family:'Rajdhani',sans-serif}
+.badge{margin-left:auto;background:linear-gradient(135deg,var(--gold),#a07830);color:#0a0c10;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.nav-scroll{background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;padding:0 24px;gap:2px}
+.nav-tab{display:flex;align-items:center;gap:7px;padding:13px 18px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);cursor:pointer;border:none;background:transparent;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.nav-tab:hover{color:var(--text);border-bottom-color:rgba(200,168,75,.4)}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.content{max-width:1400px;margin:0 auto;padding:32px 24px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;line-height:1}
+.section-title .accent{color:var(--gold)}
+.section-sub{margin-top:8px;font-size:14px;color:var(--dim);max-width:600px}
+.divider{height:1px;background:linear-gradient(90deg,var(--gold),rgba(200,168,75,.1) 60%,transparent);margin:14px 0 24px}
+.section-header{margin-bottom:28px}
+.sub-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.mt24{margin-top:24px}
+.mb24{margin-bottom:24px}
+.g{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.g-builds{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.card{background:var(--bg3);border:1px solid var(--border);padding:20px;position:relative;transition:border-color .2s,transform .2s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.card:hover{border-color:rgba(200,168,75,.5);transform:translateY(-1px)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .2s}
+.card:hover::before{opacity:1}
+.ci{font-size:28px;margin-bottom:10px}
+.ct{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:8px}
+.cb{font-size:13px;line-height:1.7;color:var(--text)}
+.tag{display:inline-block;font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;margin-bottom:10px}
+.tb{background:rgba(102,187,106,.15);color:var(--green);border:1px solid rgba(102,187,106,.3)}
+.ti{background:rgba(79,195,247,.15);color:var(--blue);border:1px solid rgba(79,195,247,.3)}
+.ta{background:rgba(239,83,80,.15);color:var(--red);border:1px solid rgba(239,83,80,.3)}
+.te{background:rgba(200,168,75,.15);color:var(--gold);border:1px solid rgba(200,168,75,.4)}
+.re{color:var(--gold);font-weight:600}
+.rl{color:var(--purple);font-weight:600}
+.rr{color:var(--blue)}
+.step-list{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;background:var(--bg3);border:1px solid var(--border);padding:16px 18px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);transition:border-color .2s}
+.step:hover{border-color:rgba(200,168,75,.4)}
+.sn{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--gold);opacity:.6;line-height:1;flex-shrink:0;width:32px;text-align:center}
+.st{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:5px}
+.sb{font-size:13px;line-height:1.65;color:var(--text)}
+.stip{margin-top:8px;font-size:12px;color:var(--blue);padding-left:12px;border-left:2px solid var(--blue)}
+.gear-wrap{overflow-x:auto}
+.gear-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.gear-table th{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg4)}
+.gear-table td{padding:11px 14px;border-bottom:1px solid rgba(200,168,75,.1);color:var(--text);vertical-align:top}
+.gear-table tr:hover td{background:rgba(200,168,75,.04)}
+.dr{font-family:'Rajdhani',sans-serif;font-weight:600}
+.dh{color:var(--green)}
+.dm{color:var(--gold)}
+.dl{color:var(--red)}
+.accordion{display:flex;flex-direction:column;gap:8px}
+.ai{background:var(--bg3);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));overflow:hidden}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;transition:background .2s;gap:12px;user-select:none}
+.ah:hover{background:rgba(200,168,75,.05)}
+.al{display:flex;align-items:center;gap:12px}
+.aico{font-size:20px}
+.an{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.aarrow{color:var(--gold);font-size:12px;transition:transform .25s;flex-shrink:0}
+.ai.open .aarrow{transform:rotate(180deg)}
+.ab{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;padding:0 20px;font-size:13px;line-height:1.7;color:var(--text)}
+.ai.open .ab{max-height:800px;padding-bottom:18px}
+.ab ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ab ul li{padding-left:14px;position:relative}
+.ab ul li::before{content:'161';position:absolute;left:0;color:var(--gold)}
+.build-card{background:var(--bg3);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));overflow:hidden}
+.bh{background:linear-gradient(135deg,var(--bg4),var(--bg3));padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.bci{font-size:28px}
+.bn{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.br2{font-size:12px;color:var(--dim);letter-spacing:1px}
+.bb{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bst{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.bi{background:var(--bg4);padding:8px 12px;margin-bottom:6px;font-size:12px;color:var(--text);border-left:2px solid var(--border)}
+.bi strong{color:#fff;display:block;font-size:13px;margin-bottom:2px}
+.btip{grid-column:1/-1;background:rgba(79,195,247,.07);border:1px solid rgba(79,195,247,.2);padding:12px 14px;font-size:13px;color:var(--blue);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.mla{margin-left:auto}
+.vendor-card{background:var(--bg3);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));padding:16px;transition:border-color .2s}
+.vendor-card:hover{border-color:rgba(200,168,75,.5)}
+.vi{font-size:32px;margin-bottom:8px}
+.vn{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.vl{font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+.vs{font-size:12px;color:var(--text);line-height:1.6}
+.vc{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10px;font-family:'Rajdhani',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;background:var(--bg4);color:var(--dim);border:1px solid rgba(200,168,75,.15)}
+.enemy-card{background:var(--bg3);border:1px solid rgba(239,83,80,.2);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));padding:16px;transition:border-color .2s}
+.enemy-card:hover{border-color:rgba(239,83,80,.5)}
+.ei{font-size:30px;margin-bottom:8px}
+.en{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.ew{font-size:11px;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+.eb{font-size:12px;color:var(--text);line-height:1.65}
+.dc{display:inline-block;font-size:10px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;margin-right:4px;margin-bottom:4px}
+.da{background:rgba(79,195,247,.15);color:var(--blue)}
+.ds{background:rgba(255,167,38,.15);color:#ffa726}
+.dv{background:rgba(171,71,188,.15);color:var(--purple)}
+.dix{background:rgba(79,136,255,.15);color:#4f8fff}
+.dstr{background:rgba(102,187,106,.15);color:var(--green)}
+.info{background:rgba(79,195,247,.07);border:1px solid rgba(79,195,247,.25);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--blue);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);line-height:1.6}
+.warn{background:rgba(200,168,75,.07);border:1px solid rgba(200,168,75,.3);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--gold);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);line-height:1.6}
+.skate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.skate-card{background:var(--bg3);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));overflow:hidden;transition:border-color .2s}
+.skate-card:hover{border-color:rgba(200,168,75,.5)}
+.sgw{width:100%;aspect-ratio:16/9;background:var(--bg4);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.sgw img{width:100%;height:100%;object-fit:cover;display:block}
+.sgph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--bg4),#0d1219)}
+.sgph .pgico{font-size:36px;opacity:.5}
+.sgph .pglbl{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.sgc{padding:14px 16px}
+.sgt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.sgd{font-size:12px;color:var(--text);line-height:1.6}
+.sgtp{margin-top:8px;font-size:11px;color:var(--blue);padding-left:10px;border-left:2px solid var(--blue)}
+.char-wrap{margin-bottom:28px}
+.irow{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ibox{font-family:'Exo 2',sans-serif;font-size:13px;color:#fff;background:var(--bg4);border:1px solid var(--border);padding:10px 14px;flex:1;min-width:200px;outline:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);transition:border-color .2s}
+.ibox:focus{border-color:var(--gold)}
+.ibox::placeholder{color:var(--dim)}
+.cbtn{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,var(--gold),#a07830);color:#0a0c10;border:none;cursor:pointer;padding:11px 22px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:opacity .2s;flex-shrink:0}
+.cbtn:hover{opacity:.85}
+.cbtn:disabled{opacity:.5;cursor:not-allowed}
+.cresult{background:var(--bg3);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));padding:24px 28px;min-height:120px;font-size:14px;line-height:1.75;color:var(--text);display:none}
+.cresult.vis{display:block}
+.cresult h2{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.cresult .crole{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-family:'Rajdhani',sans-serif}
+.cresult p{margin-bottom:10px}
+.cresult strong{color:#fff}
+.cresult em{color:var(--gold);font-style:normal}
+.cload{display:flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--dim)}
+.spin{width:16px;height:16px;border:2px solid rgba(200,168,75,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qbtn{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:var(--bg4);border:1px solid var(--border);color:var(--dim);cursor:pointer;padding:6px 14px;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .2s}
+.qbtn:hover{color:var(--gold);border-color:rgba(200,168,75,.4)}
+@media(max-width:640px){
+  .content{padding:20px 14px}
+  .g2,.g3,.g-builds{grid-template-columns:1fr}
+  .bb{grid-template-columns:1fr}
+  .logo{font-size:17px}
+  .tagline{display:none}
+  .section-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">DESTINY <span>2</span></div>
+    <div class="tagline">New Guardian Field Manual</div>
+    <div class="badge">New Player Guide</div>
+  </div>
+</header>
+<div class="nav-scroll">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-tab="start">&#127775; New Guardian</button>
+    <button class="nav-tab" data-tab="gear">&#9876;&#65039; Gear &amp; Drops</button>
+    <button class="nav-tab" data-tab="dungeons">&#128273; Dungeons</button>
+    <button class="nav-tab" data-tab="raids">&#128293; Raids</button>
+    <button class="nav-tab" data-tab="pvp">&#128737;&#65039; PvP / Crucible</button>
+    <button class="nav-tab" data-tab="gambit">&#127183; Gambit</button>
+    <button class="nav-tab" data-tab="trials">&#127942; Trials</button>
+    <button class="nav-tab" data-tab="enemies">&#128126; Enemy Types</button>
+    <button class="nav-tab" data-tab="vendors">&#127978; Vendors</button>
+    <button class="nav-tab" data-tab="builds">&#9889; Builds</button>
+    <button class="nav-tab" data-tab="campaigns">&#128214; Campaigns</button>
+    <button class="nav-tab" data-tab="skating">&#127941; Titan Skating</button>
+    <button class="nav-tab" data-tab="characters">&#128269; Characters</button>
+  </div>
+</div>
+<div class="content">
+
+<!-- NEW GUARDIAN TAB -->
+<div class="tab-panel active" id="tab-start">
+<div class="section-header"><div class="section-title">Welcome, <span class="accent">Guardian</span></div><div class="section-sub">You've just started one of gaming's deepest looter-shooters. Here's exactly what to do first.</div><div class="divider"></div></div>
+<div class="info">&#128161; <strong>New to Destiny 2?</strong> The Legacy Collection gives you access to a huge amount of content. Don't panic — start with the New Light experience and follow the steps below.</div>
+<div class="step-list">
+<div class="step"><div class="sn">01</div><div><div class="st">Pick Your Class</div><div class="sb">Choose between Hunter (agile, dodge-focused), Titan (tanky, barrier-focused), or Warlock (ability-focused, floaty movement). All three are viable — pick what feels fun. You can make all three characters eventually.</div><div class="stip">Hunter is popular for PvP. Titan is forgiving for PvE. Warlock is great for support builds.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">Complete the New Light Tutorial</div><div class="sb">The game starts you in the Cosmodrome. Finish the intro mission to understand the basics: shooting, grenades, super abilities, and jumping. You'll get basic blue-quality gear automatically.</div><div class="stip">Don't skip the tutorial cutscenes — they explain the lore and who characters like Shaw Han, the Ghost, and the Traveler are.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Visit the Tower</div><div class="sb">After the tutorial, head to the Tower (social space). Meet Zavala (Strikes), Lord Shaxx (Crucible), and the Cryptarch. Pick up quests. Check the Vault for storage. The Postmaster holds gear that wouldn't fit in your inventory.</div><div class="stip">Check the Postmaster often — it holds overflow gear for only a limited time!</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="st">Raise Your Power Level</div><div class="sb">Power Level determines how strong enemies are vs you. Early on, ANY gear you find will raise it. Focus on weekly powerful and pinnacle reward activities — marked with yellow/orange icons in the Director (map).</div><div class="stip">Don't worry about specific guns early — just equip higher Power items. Perks matter more at endgame.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="st">Play the Story Campaigns</div><div class="sb">Start with the free New Light missions in the Cosmodrome. Then play The Witch Queen (included in Legacy Collection) — widely considered the best Destiny 2 story and teaches core game systems.</div><div class="stip">Play campaigns on Normal first. After finishing you can replay on Legendary for bonus rewards and gear.</div></div></div>
+<div class="step"><div class="sn">06</div><div><div class="st">Try Each Activity Type</div><div class="sb">The Director shows all available activities. Try a Strike (3-player co-op PvE), a Crucible match (PvP), and explore a Patrol zone. Bounties are small tasks that give XP and materials — pick them up daily!</div><div class="stip">You don't need to group up for Strikes — matchmaking is automatic.</div></div></div>
+<div class="step"><div class="sn">07</div><div><div class="st">Unlock Your Subclass Abilities</div><div class="sb">Each class has 6 subclasses: Arc, Solar, Void, Stasis, Strand, and Prismatic. Expand your subclass ability tree by using it and finding Fragments/Aspects in the game.</div><div class="stip">Prismatic is the most powerful but is unlocked through The Final Shape campaign content.</div></div></div>
+<div class="step"><div class="sn">08</div><div><div class="st">Farm Weekly Activities</div><div class="sb">Every week, new challenges and seasonal activities reset on Tuesday at 9AM PST / 12PM EST. These give the best gear drops. Check the 'Seasonal' tab in the Director for current seasonal content.</div><div class="stip">Log in each week for maximum progress. Weekly reset is the most important Destiny calendar event.</div></div></div>
+<div class="step"><div class="sn">09</div><div><div class="st">Understand Weapon Slots</div><div class="sb">3 weapon slots: Kinetic (white damage), Energy (colored element), and Power (heavy weapons). 3 armor slots plus gauntlets and a class item. Match your weapon element to enemy shields to shatter them instantly.</div><div class="stip">Power ammo bricks are shared across your 3 characters if you have them.</div></div></div>
+<div class="step"><div class="sn">10</div><div><div class="st">Work Toward Your First Exotic</div><div class="sb">Exotics are gold-border weapons with unique perks. Only 1 exotic weapon + 1 exotic armor at a time. Xur (a vendor appearing on weekends at a random location) sells exotics for Strange Coins.</div><div class="stip">Xur appears Friday through Tuesday. Check d2.destinygame.com or the D2 companion app for his location.</div></div></div>
+</div>
+</div>
+
+<!-- GEAR TAB -->
+<div class="tab-panel" id="tab-gear">
+<div class="section-header"><div class="section-title">Gear <span class="accent">&amp; Drop Rates</span></div><div class="section-sub">Understand weapon types, armor, and where to find the best loot.</div><div class="divider"></div></div>
+<div class="warn">&#9888;&#65039; Power Level caps: <strong>Soft Cap ~1900</strong> (any gear raises it). <strong>Powerful Cap ~1960</strong> (need powerful rewards). <strong>Pinnacle Cap ~1990</strong> (endgame only). Numbers shift each season.</div>
+<div class="g g2 mb24">
+<div class="card"><div class="ci">&#128155;</div><div class="ct re">Exotic</div><div class="cb">The rarest, most powerful gear. Unique exotic perks completely change playstyle. Max 1 exotic weapon + 1 exotic armor at a time.</div><div style="margin-top:10px;font-size:12px;color:var(--dim)">Sources: Xur (weekends), exotic engrams, endgame quests, Legend/Master content</div></div>
+<div class="card"><div class="ci">&#128995;</div><div class="ct rl">Legendary</div><div class="cb">The backbone of all builds. Legendaries can be crafted with perfect rolls once you have enough red-border Deepsight Resonance copies.</div><div style="margin-top:10px;font-size:12px;color:var(--dim)">Sources: Everywhere: strikes, crucible, gambit, raids, vendors</div></div>
+<div class="card"><div class="ci">&#128153;</div><div class="ct rr">Rare / Blue</div><div class="cb">Only useful early game to fill slots. Dismantle for upgrade materials once you hit the soft cap.</div><div style="margin-top:10px;font-size:12px;color:var(--dim)">Sources: All activities early on</div></div>
+<div class="card"><div class="ci">&#9899;</div><div class="ct">Common / White</div><div class="cb">Starter gear. Dismantle immediately for glimmer and basic materials.</div><div style="margin-top:10px;font-size:12px;color:var(--dim)">Sources: Tutorial only</div></div>
+</div>
+<div class="sub-title">Drop Rate Guide</div>
+<div class="gear-wrap mb24"><table class="gear-table"><thead><tr><th>Activity</th><th>Drop Type</th><th>Power Boost</th><th>Notes</th></tr></thead><tbody>
+<tr><td style="color:#fff;font-weight:500">Patrol / Lost Sectors</td><td>Legendary</td><td><span class="dr dm">+3 over cap</span></td><td style="font-size:12px;color:var(--dim)">Good for farming specific world drops</td></tr>
+<tr><td style="color:#fff;font-weight:500">Strikes / Nightfall Normal</td><td>Legendary + Rare Exotics</td><td><span class="dr dm">Powerful +3</span></td><td style="font-size:12px;color:var(--dim)">3-player co-op. Higher Nightfall tiers = better drops</td></tr>
+<tr><td style="color:#fff;font-weight:500">Grandmaster Nightfall</td><td>Adept Nightfall weapons</td><td><span class="dr dh">Pinnacle +2</span></td><td style="font-size:12px;color:var(--dim)">Endgame — need high Power Level</td></tr>
+<tr><td style="color:#fff;font-weight:500">Crucible (PvP)</td><td>Legendary weapons/armor</td><td><span class="dr dm">Powerful +3</span></td><td style="font-size:12px;color:var(--dim)">Rank resets for exotic engrams</td></tr>
+<tr><td style="color:#fff;font-weight:500">Gambit</td><td>Legendary gear</td><td><span class="dr dm">Powerful +3</span></td><td style="font-size:12px;color:var(--dim)">Weekly pinnacle from rank rewards</td></tr>
+<tr><td style="color:#fff;font-weight:500">Dungeons</td><td>Dungeon-exclusive Legendaries</td><td><span class="dr dh">Pinnacle +2</span></td><td style="font-size:12px;color:var(--dim)">Solo flawless = exotic ship/sparrow</td></tr>
+<tr><td style="color:#fff;font-weight:500">Raids</td><td>Raid-exclusive gear + Exotics</td><td><span class="dr dh">Pinnacle +2</span></td><td style="font-size:12px;color:var(--dim)">Once per week per encounter</td></tr>
+<tr><td style="color:#fff;font-weight:500">Master Lost Sectors (solo)</td><td>Exotic armor pieces</td><td><span class="dr dl">~25% chance</span></td><td style="font-size:12px;color:var(--dim)">Best way to target specific exotic armor</td></tr>
+<tr><td style="color:#fff;font-weight:500">Trials of Osiris (weekend)</td><td>Trials-exclusive Adept weapons</td><td><span class="dr dh">Pinnacle on wins</span></td><td style="font-size:12px;color:var(--dim)">PvP focused. Win streaks = better rewards</td></tr>
+<tr><td style="color:#fff;font-weight:500">Iron Banner (monthly)</td><td>Iron Banner gear</td><td><span class="dr dh">Pinnacle x2</span></td><td style="font-size:12px;color:var(--dim)">PvP. Focus engrams at Iron Banner vendor</td></tr>
+</tbody></table></div>
+<div class="sub-title">Weapon Types</div>
+<div class="g g3">
+<div class="card"><div class="ct" style="font-size:14px">Auto Rifle</div><div class="cb">PvE spray-down. Great for add clear. No precision aiming required.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Hand Cannon</div><div class="cb">High damage per shot. Fan favorite for PvP. Requires precision aim.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Pulse Rifle</div><div class="cb">Burst fire. Excellent in PvP. Many top-tier meta choices.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Scout Rifle</div><div class="cb">Long range precision. Good for champions and PvE content.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+<div class="card"><div class="ct" style="font-size:14px">SMG</div><div class="cb">Fast fire rate. Great in Crucible. Short range only.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Shotgun</div><div class="cb">Close range burst. Excellent in PvP for one-shots. Good add clear.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy / Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Sniper Rifle</div><div class="cb">Long range, boss DPS phase, precision shots. Requires skill.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy / Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Rocket Launcher</div><div class="cb">#1 boss DPS weapon. Reload and fire. Pairs with DPS perks.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Linear Fusion Rifle</div><div class="cb">Charge-based sniper. Excellent single-target boss DPS.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Energy / Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Grenade Launcher</div><div class="cb">Area denial, add clear. Wave frame GLs are top-tier for PvE.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Energy / Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Sword</div><div class="cb">Melee range Power weapon. Fun for close combat and champion breaks.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Power</div></div>
+<div class="card"><div class="ct" style="font-size:14px">Bow</div><div class="cb">Silent, precise, satisfying. Niche but effective in both modes.</div><div style="margin-top:8px;font-size:11px;color:var(--dim)">Kinetic / Energy</div></div>
+</div>
+</div>
+
+<!-- DUNGEONS TAB -->
+<div class="tab-panel" id="tab-dungeons">
+<div class="section-header"><div class="section-title"><span class="accent">Dungeon</span> Guides</div><div class="section-sub">1-3 player endgame activities with unique mechanics and exclusive loot. No matchmaking.</div><div class="divider"></div></div>
+<div class="info">&#128273; Dungeons can be completed solo or with up to 3 players. Use the in-game LFG or the D2 companion app to find teammates.</div>
+<div class="accordion">
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128375;</span><span class="an">Shattered Throne</span><span class="tag tb">Beginner Friendly</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Located in the Dreaming City. Included in Legacy Collection via Forsaken Pack.</li><li>Recommended Power: 1560+. 3 main encounters: Labyrinth traversal, Vorgeth boss, Dul Incaru final boss.</li><li>Rewards: Waking Vigil (Hand Cannon), Sleepless (Rocket Launcher), Wish-Ender Exotic Bow.</li><li>Great first dungeon — simpler mechanics that teach dungeon fundamentals.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#9879;&#65039;</span><span class="an">Pit of Heresy</span><span class="tag tb">Beginner Friendly</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Located on the Moon. Free to play — no DLC required.</li><li>Recommended Power: 1560+. Mechanic: 3 symbols — kill the correct enemy type matching each symbol.</li><li>Final boss Zulmak requires add management and rotating the symbol mechanic.</li><li>Rewards: Premonition (Pulse Rifle), Heretic (Rocket Launcher), Blasphemer (Shotgun).</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127744;</span><span class="an">Prophecy</span><span class="tag tb">Free for Everyone</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Free for ALL players. Located in the Destinations tab. Recommended Power: 1560+.</li><li>Mechanic: Collect Motes of Light (from Light enemies) and Dark (from Dark enemies) to cleanse pillars.</li><li>Final boss Kell Echo is a large platforming fight requiring the cleansing mechanic throughout.</li><li>Rewards: Excellent perk rolls on armor. One of the best free loot pools in the game.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128142;</span><span class="an">Grasp of Avarice</span><span class="tag ti">Intermediate</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Bungie 30th Anniversary Pack. Recommended Power: 1560+.</li><li>Mechanic: Pick up Engrams and Treasure to charge the Burdened by Riches debuff, then deposit them before it expires.</li><li>Rewards: Eyasluna (Hand Cannon), 1000 Yard Stare (Sniper), Heritage (Shotgun), Gjallarhorn Exotic quest.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127917;</span><span class="an">Duality</span><span class="tag ti">Intermediate</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Season of the Haunted. Alternate between real world and Calus's Nightmare realm using bells.</li><li>Recommended Power: 1580+. Mechanic: In nightmare realm kill shadow enemies, then use their shadows to destroy real-world barriers.</li><li>Rewards: Lingering Dread (GL), Deadpan Delivery (Pulse Rifle), Lost Signal (GL).</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128444;&#65039;</span><span class="an">Spire of the Watcher</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Season of the Seraph. Warmind-themed dungeon. Recommended Power: 1580+.</li><li>Core mechanic: Routing — trace cable paths to unlock doors and progress. Requires patience and coordination.</li><li>Rewards: Liminal Vigil (Sidearm), Wilderflight (GL), Long Arm (Scout Rifle).</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127754;</span><span class="an">Ghosts of the Deep</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Lightfall. Underwater themed. Recommended Power: 1600+.</li><li>Mechanic: Collect Vestiges of Light from glowing enemies, deposit into a ritual using Hive symbols.</li><li>Rewards: Greasy Luck (Shotgun), No Survivors (SMG), Buried Bloodline Exotic Sidearm.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127984;</span><span class="an">Warlord's Ruin</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Season of the Wish. Set in Shattered Realm. Recommended Power: 1600+.</li><li>Mechanic: Find and eliminate Decryption Cores from Scorn enemies, bring to ritual plates before time expires.</li><li>Rewards: Indebted Kindness (Auto Rifle Exotic), Dragoncult Sickle (Glaive), Path of Least Resistance (Scout).</li></ul></div></div>
+</div>
+</div>
+
+<!-- RAIDS TAB -->
+<div class="tab-panel" id="tab-raids">
+<div class="section-header"><div class="section-title"><span class="accent">Raid</span> Guides</div><div class="section-sub">6-player pinnacle PvE. The most rewarding content in Destiny 2. Voice chat and coordination required.</div><div class="divider"></div></div>
+<div class="warn">&#9888;&#65039; Raids require exactly 6 players and have NO matchmaking. Use in-game LFG, the D2 Companion App, or r/DestinyLFG. Expect wipes — it's part of the experience.</div>
+<div class="accordion">
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#8987;</span><span class="an">Vault of Glass</span><span class="tag tb">Best First Raid</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>On Venus. One of Destiny's most iconic raids. Recommended Power: 1570+.</li><li>Encounters: Spire opening, Confluxes, Oracles, Templar boss, Gorgons maze, Gatekeepers, Atheon final boss.</li><li>Key mechanic: The Relic (shield) — one player holds it to cleanse Marked for Negation debuffs and shield the team. LB/RB to shield, RT to slam and cleanse.</li><li>Rewards: Fatebringer (Hand Cannon), Vision of Confluence (Scout), Vex Mythoclast Exotic Fusion Rifle.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128081;</span><span class="an">King's Fall</span><span class="tag ti">Intermediate</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>On the Dreadnaught. Recommended Power: 1580+.</li><li>Encounters: Tombship jumping, Totems, Warpriest, Golgoroth, Daughters of Oryx, Oryx final boss.</li><li>Key mechanic: Brand buffs that must be transferred between players during boss fights.</li><li>Rewards: Smite of Merain (Pulse), Zaouli's Bane (Hand Cannon), Touch of Malice Exotic Scout Rifle.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127761;</span><span class="an">Root of Nightmares</span><span class="tag tb">Beginner Friendly</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Lightfall. Recommended Power: 1600+. One of the more approachable modern raids.</li><li>Mechanic: Flower traversal — activating light/dark nodes in a specific pattern through the Witness's ship.</li><li>Rewards: Epochal Integration (Auto Rifle), Nessa's Oblation (Shotgun), Conditional Finality Exotic Shotgun.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127771;</span><span class="an">Crota's End</span><span class="tag ti">Intermediate</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Classic raid on the Moon. Recommended Power: 1570+.</li><li>Key mechanic: Sword bearer — grab the Ascendant Sword from a knight and use it to damage Crota when he kneels.</li><li>Rewards: Word of Crota (Hand Cannon), Abyss Defiant (Auto Rifle), Necrochasm Exotic Auto Rifle.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128009;</span><span class="an">Last Wish</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Forsaken Pack. Dreaming City. Recommended Power: 1580+. 5 full encounters plus secret Queenswalk.</li><li>Key mechanic: 4 Dreaming City runes must be memorized and shot in specific sequences during encounters.</li><li>Rewards: Nation of Beasts (Hand Cannon), One Thousand Voices Exotic Fusion Rifle.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127807;</span><span class="an">Garden of Salvation</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Shadowkeep. Black Garden. Recommended Power: 1580+.</li><li>Key mechanic: Tethers — players must stay connected. Breaking tethers wipes the team.</li><li>Rewards: Accrued Redemption (Bow), Omniscient Eye (Sniper), Divinity Exotic Trace Rifle (long quest).</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#10052;&#65039;</span><span class="an">Deep Stone Crypt</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Beyond Light. On Europa. Recommended Power: 1580+.</li><li>Key mechanic: Operator/Scanner/Suppressor roles that rotate between players each encounter.</li><li>Rewards: Succession (Sniper), Commemoration (Machine Gun), Eyes of Tomorrow Exotic Rocket Launcher.</li></ul></div></div>
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128218;</span><span class="an">Vow of the Disciple</span><span class="tag ta">Advanced</span></div><span class="aarrow">&#9660;</span></div><div class="ab"><ul><li>Requires Witch Queen. Pyramid ship. Recommended Power: 1580+.</li><li>Key mechanic: Symbols — see symbols on the environment, call them out, shoot them in order. Communication is everything.</li><li>Rewards: Forbearance (Wave Frame GL — best-in-class PvE), Collective Obligation Exotic Pulse Rifle.</li></ul></div></div>
+</div>
+</div>
+
+<!-- PVP TAB -->
+<div class="tab-panel" id="tab-pvp">
+<div class="section-header"><div class="section-title"><span class="accent">Crucible</span> Guide</div><div class="section-sub">Destiny 2's PvP arena. 6v6 casual to 3v3 competitive. Abilities and supers set it apart from other shooters.</div><div class="divider"></div></div>
+<div class="info">&#9889; Destiny PvP uses a time-to-kill (TTK) system. Abilities, supers, and sniper headshots can one-shot. Learn the sandbox before going competitive.</div>
+<div class="g g2 mb24">
+<div class="card"><div class="ci">&#9876;&#65039;</div><span class="tag tb">Beginner</span><div class="ct">Control (6v6)</div><div class="cb">Capture and hold 3 zones. Zones give bonus points per kill. Large team size is forgiving — best mode to learn PvP.</div></div>
+<div class="card"><div class="ci">&#128128;</div><span class="tag tb">Beginner</span><div class="ct">Clash (6v6)</div><div class="cb">Team deathmatch. First to 75 kills wins. Pure shooting — great for learning weapon TTK.</div></div>
+<div class="card"><div class="ci">&#127942;</div><span class="tag ti">Intermediate</span><div class="ct">Survival (3v3)</div><div class="cb">Limited respawns shared by your team. Best of 5 rounds. Smart play beats reckless aggression.</div></div>
+<div class="card"><div class="ci">&#127945;</div><span class="tag ta">Advanced</span><div class="ct">Trials of Osiris (3v3)</div><div class="cb">Win-streak based. 7 wins without a loss = Flawless and access to the Lighthouse. Friday through Tuesday only.</div></div>
+<div class="card"><div class="ci">&#128737;&#65039;</div><span class="tag ti">Intermediate</span><div class="ct">Iron Banner (Monthly)</div><div class="cb">PvP event tied to Iron Lord Saladin. Power Level matters. Unique gear. Runs one week per month.</div></div>
+<div class="card"><div class="ci">&#127922;</div><span class="tag tb">Beginner</span><div class="ct">Mayhem (6v6)</div><div class="cb">Infinite abilities! Grenades, melee, and Supers recharge insanely fast. Fun casual mode to test builds.</div></div>
+</div>
+<div class="sub-title">PvP Tips for New Players</div>
+<div class="step-list">
+<div class="step"><div class="sn">01</div><div><div class="st">Learn to Peek Shoot</div><div class="sb">Come out from cover, fire, then retreat. Don't stand in the open. Most gunfights are won by whoever takes less damage before landing shots.</div><div class="stip">Slide into cover immediately after getting a kill — don't stand to admire your shot.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">Use Abilities Smart</div><div class="sb">Grenades, melees, and supers charge over time. Don't save your super too long. But don't panic-super into 3 enemies.</div><div class="stip">Super is not a panic button. Use it when you have a 1v1 advantage or need to contest a zone.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Prioritize 100 Resilience</div><div class="sb">In PvP, 100 Resilience increases your effective health tier, making you harder to kill and reducing the time opponents need fewer shots to kill you.</div><div class="stip">Resilience also improves your class ability cooldown — it's the #1 PvP armor stat.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="st">Weapon Meta Basics</div><div class="sb">Hand Cannons and Pulse Rifles dominate PvP. Shotguns for close range. Don't run a Sniper without practicing your aim — high skill ceiling but powerful when learned.</div><div class="stip">A 120 RPM Hand Cannon or 540 RPM Pulse Rifle are great starting PvP weapon choices.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="st">Map Awareness</div><div class="sb">Learn spawn locations — especially in Survival, predict where opponents will respawn and pre-position yourself there.</div><div class="stip">The mini-map shows teammates. If all teammates are on one side, rotate to cover the other.</div></div></div>
+</div>
+</div>
+
+<!-- GAMBIT TAB -->
+<div class="tab-panel" id="tab-gambit">
+<div class="section-header"><div class="section-title"><span class="accent">Gambit</span> Guide</div><div class="section-sub">Destiny 2's hybrid PvPvE mode — fight enemies AND sabotage the other team at the same time.</div><div class="divider"></div></div>
+<div class="step-list mb24">
+<div class="step"><div class="sn">01</div><div><div class="st">Overview</div><div class="sb">Two teams of 4 compete simultaneously. Each team fights enemies and collects Motes dropped by kills. First to bank 75 Motes and kill their Primeval (boss) wins. Best of 3 rounds.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">Collecting and Banking Motes</div><div class="sb">Enemies drop glowing Motes when killed. Walk over them to collect. Bank at your vault. Hold up to 15 — banking 5/10/15 at once summons Blockers on the enemy side.</div><div class="stip">Dying while holding Motes loses them! Bank frequently if you're not confident in combat.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Blockers</div><div class="sb">Bank 5 Motes = Small Blocker (Goblin). Bank 10 = Medium Blocker (Knight). Bank 15 = Large Blocker (Ogre). Blockers prevent the enemy team from banking until killed.</div><div class="stip">Coordinate: 3 players banking 5 each spawns 3 Blockers simultaneously — more disruptive than 1 large.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="st">Invading</div><div class="sb">When your team banks 25 cumulative Motes, an Invasion Portal opens. One player enters the enemy arena for 30 seconds to kill Guardians and disrupt their banking.</div><div class="stip">Timing invasions right before the enemy banks is devastating. They lose Motes when they die.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="st">Primeval Phase</div><div class="sb">After 75 Motes banked, your Primeval spawns. Kill the Envoy adds first — they increase damage resistance on the Primeval. Then dump all DPS on the boss.</div><div class="stip">If the enemy Primeval spawns first, immediately invade to slow their kill speed.</div></div></div>
+<div class="step"><div class="sn">06</div><div><div class="st">New Player Strategy</div><div class="sb">Pick one role: Collector (kill everything and gather motes), Defender (kill blockers at your bank), or Invader (portal to enemy side). Don't try to do all three.</div><div class="stip">Exotic weapons with Primeval Slayer perk stacks melt the Primeval boss fast.</div></div></div>
+</div>
+</div>
+
+<!-- TRIALS TAB -->
+<div class="tab-panel" id="tab-trials">
+<div class="section-header"><div class="section-title"><span class="accent">Trials</span> of Osiris</div><div class="section-sub">The pinnacle of Destiny 2 PvP. Win 7 in a row to go Flawless. Available Friday through Tuesday.</div><div class="divider"></div></div>
+<div class="warn">&#9888;&#65039; Trials is NOT for new players initially. Get comfortable with regular Crucible first. Recommended: 200+ Crucible wins before attempting Trials.</div>
+<div class="step-list">
+<div class="step"><div class="sn">01</div><div><div class="st">How Trials Works</div><div class="sb">3v3 Elimination. Win 5 rounds to win the match. Your Trials card tracks wins. Reaching 3, 5, and 7 wins unlocks rewards from Saint-14. Going 7-0 (Flawless) opens the Lighthouse.</div><div class="stip">Mercy mechanic: on a 3-win card, one loss is forgiven and doesn't reset your card.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">Rewards System</div><div class="sb">The more Trials you play each week, the more rewards you unlock through Saint-14's reputation track. You no longer need to go Flawless to get Trials gear — but Flawless gives Adept weapons with bonus perk slots.</div><div class="stip">Focus on reputation farming if Flawless feels out of reach. Play as many matches as possible on Friday.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Loadout Tips</div><div class="sb">Meta: Pulse Rifle + Shotgun or Hand Cannon + Shotgun. Void Hunter with invisibility is extremely strong. Arc Titan with Overshield is also top tier. Communication wins rounds.</div><div class="stip">Calling out enemy positions and remaining targets makes a massive difference in close matches.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="st">Finding Fireteams</div><div class="sb">Solo Trials is possible but difficult. Use the in-game LFG tool (Roster > LFG), the D2 Companion App, or community sites like Trials Report (trialsreport.gg).</div><div class="stip">Match with teammates at a similar K/D ratio and communicate your goals — farming wins vs going for Flawless.</div></div></div>
+</div>
+</div>
+
+<!-- ENEMIES TAB -->
+<div class="tab-panel" id="tab-enemies">
+<div class="section-header"><div class="section-title"><span class="accent">Enemy</span> Types</div><div class="section-sub">Each faction has unique behaviors, shield types, and elemental weaknesses. Match your element to their shields.</div><div class="divider"></div></div>
+<div class="info">&#128161; Matching your weapon element to an enemy shield shatters it instantly. Check the colored glow on enemies to know which element to use.</div>
+<div class="g g2 mb24">
+<div class="enemy-card"><div class="ei">&#9889;</div><div class="en">Fallen</div><div class="ew">Weak to: <span class="dc da">Arc</span><span class="dc dv">Void</span></div><div class="eb">Four-armed spider-like aliens. Common early game. Captains have elemental shields — match the color. Shanks are small drones, use SMGs or auto rifles to clear them quickly.</div></div>
+<div class="enemy-card"><div class="ei">&#128308;</div><div class="en">Cabal</div><div class="ew">Weak to: <span class="dc ds">Solar</span><span class="dc dv">Void</span></div><div class="eb">Massive armored space-military. Phalanxes use a deployable shield — flank them. Colossus troops carry heavy weapons. Match the shield color of Legionaries and Centurions.</div></div>
+<div class="enemy-card"><div class="ei">&#129460;</div><div class="en">Hive</div><div class="ew">Weak to: <span class="dc ds">Solar</span><span class="dc da">Arc</span></div><div class="eb">Ancient insectoids. Thralls rush you — use crowd control abilities. Knights have frontal shields. Wizards float and shoot from range — prioritize them. Cursed Thralls explode on death.</div></div>
+<div class="enemy-card"><div class="ei">&#129302;</div><div class="en">Vex</div><div class="ew">Weak to: <span class="dc dv">Void</span><span class="dc dstr">Strand</span></div><div class="eb">Robotic time-manipulators. Goblins have crit spots on their white stomachs. Hobgoblins retract to invincibility when damaged — wait for them to emerge. Minotaurs teleport.</div></div>
+<div class="enemy-card"><div class="ei">&#127761;</div><div class="en">Taken</div><div class="ew">Weak to: <span class="dc dv">Void</span><span class="dc ds">Solar</span></div><div class="eb">Corrupted versions of other enemies with Darkness powers. Taken Phalanxes knock you back. Taken Hobgoblins create tethering orbs. Each Taken variant has a unique new ability.</div></div>
+<div class="enemy-card"><div class="ei">&#128128;</div><div class="en">Scorn</div><div class="ew">Weak to: <span class="dc ds">Solar</span><span class="dc dix">Stasis</span></div><div class="eb">Undead Fallen empowered by Darkness. Ravagers carry flaming axes. Stalkers go invisible. Very aggressive — keep distance and use AOE grenades for add clear.</div></div>
+<div class="enemy-card"><div class="ei">&#127771;</div><div class="en">Shadow Legion (Cabal)</div><div class="ew">Weak to: <span class="dc da">Arc</span><span class="dc dstr">Strand</span></div><div class="eb">Darkness-enhanced Cabal from Lightfall. Tormentors (mini-bosses) suppress your abilities on hit — run away and wait for suppression to expire before using abilities again.</div></div>
+<div class="enemy-card"><div class="ei">&#128302;</div><div class="en">Witness Disciples</div><div class="ew">Weak to: <span class="dc ds">Solar</span><span class="dc da">Arc</span></div><div class="eb">Raid and dungeon bosses. Include Calus, Rhulk, Nezarec, and others. Each has a unique encounter mechanic. Generally: match the damage element shown, cleanse debuffs, DPS in damage phase windows.</div></div>
+</div>
+<div class="sub-title">Champion Types</div>
+<div class="info">&#127885; Champions are elite enemies in harder content. Regular weapons can't stagger them — you MUST use weapons with matching anti-champion mods from the seasonal artifact.</div>
+<div class="g g3">
+<div class="card" style="border-color:rgba(239,83,80,.3)"><div class="ci">&#128308;</div><div class="ct" style="color:var(--red)">Unstoppable</div><div class="cb">Berserker champions that charge. Stun with Unstoppable rounds (shotguns, hand cannons, pulse rifles with matching artifact mod). Shoot a fully charged shot to stun.</div></div>
+<div class="card" style="border-color:rgba(79,195,247,.3)"><div class="ci">&#128309;</div><div class="ct" style="color:var(--blue)">Overload</div><div class="cb">Regenerating champions that teleport. Stun with Overload rounds (auto rifles, SMGs, bows). Disrupt their regeneration — don't let them heal between your shots.</div></div>
+<div class="card" style="border-color:rgba(200,168,75,.4)"><div class="ci">&#128993;</div><div class="ct" style="color:var(--gold)">Barrier</div><div class="cb">Champions that deploy a shield bubble. Break with Anti-Barrier rounds (pulse rifles, sidearms, scout rifles with matching mod). Shoot through the barrier to pop it.</div></div>
+</div>
+</div>
+
+<!-- VENDORS TAB -->
+<div class="tab-panel" id="tab-vendors">
+<div class="section-header"><div class="section-title"><span class="accent">Vendors</span> &amp; NPCs</div><div class="section-sub">Know who to visit, where to find them, and what they offer. Most vendors reset Tuesday at 9AM PST.</div><div class="divider"></div></div>
+<div class="info">&#128197; Vendor reset: Tuesday 9AM PST. Xur resets Friday. Daily bounties reset daily at 9AM PST — always pick these up before playing for bonus XP.</div>
+<div class="g g3">
+<div class="vendor-card"><div class="vi">&#128309;</div><div class="vn">Commander Zavala</div><div class="vl">Tower — Left Wing</div><div class="vs">Strike/Vanguard gear. Upgrade materials. Nightfall-specific weapons at high Vanguard rank.</div><div class="vc"><span class="chip">Vanguard Engrams</span><span class="chip">Vanguard Rank</span></div></div>
+<div class="vendor-card"><div class="vi">&#9876;&#65039;</div><div class="vn">Lord Shaxx</div><div class="vl">Tower — Center Plaza</div><div class="vs">Crucible weapons and armor. Ranked Crucible rewards. Iron Banner items when available.</div><div class="vc"><span class="chip">Crucible Engrams</span><span class="chip">Crucible Rank</span></div></div>
+<div class="vendor-card"><div class="vi">&#127183;</div><div class="vn">The Drifter</div><div class="vl">Tower — Annex</div><div class="vs">Gambit weapons and armor. Requires Gambit rank to unlock top-tier gear.</div><div class="vc"><span class="chip">Gambit Engrams</span><span class="chip">Infamy Rank</span></div></div>
+<div class="vendor-card"><div class="vi">&#128065;&#65039;</div><div class="vn">Ikora Rey</div><div class="vl">Tower — Right Wing</div><div class="vs">Meditations (story replays), Warlock armor and class items. Research-based purchases.</div><div class="vc"><span class="chip">Glimmer</span><span class="chip">Legendary Shards</span></div></div>
+<div class="vendor-card"><div class="vi">&#128155;</div><div class="vn">Xur</div><div class="vl">Randomized — appears Fri-Tue</div><div class="vs">One specific Exotic weapon + one Exotic per armor slot each week. Exotic Cipher quest. Check D2 community sites for his weekly location.</div><div class="vc"><span class="chip">Strange Coins</span><span class="chip">Legendary Shards</span></div></div>
+<div class="vendor-card"><div class="vi">&#128302;</div><div class="vn">The Cryptarch (Rahool)</div><div class="vl">Tower — Hall of Guardians</div><div class="vs">Decode Engrams. Focus specific engrams for targeted loot. Sells upgrade materials.</div><div class="vc"><span class="chip">Glimmer</span><span class="chip">Legendary Shards</span></div></div>
+<div class="vendor-card"><div class="vi">&#9889;</div><div class="vn">Banshee-44</div><div class="vl">Tower — Gunsmith</div><div class="vs">Gunsmith engrams for weapon families. Swap mods on your weapons for free. Good for targeting weapon-specific rolls.</div><div class="vc"><span class="chip">Glimmer</span><span class="chip">Gunsmith Engrams</span></div></div>
+<div class="vendor-card"><div class="vi">&#127771;</div><div class="vn">Saint-14</div><div class="vl">Tower — Hangar</div><div class="vs">Trials of Osiris gear and Adept weapons. Requires Trials reputation. Flawless completions unlock best rolls.</div><div class="vc"><span class="chip">Trials Engrams</span><span class="chip">Trials Rank</span></div></div>
+<div class="vendor-card"><div class="vi">&#129683;</div><div class="vn">Lord Saladin</div><div class="vl">Tower — during Iron Banner</div><div class="vs">Iron Banner weapons and armor. Available one week per month only. Unique reputation track.</div><div class="vc"><span class="chip">Iron Engrams</span><span class="chip">Iron Banner Tokens</span></div></div>
+<div class="vendor-card"><div class="vi">&#129409;</div><div class="vn">Ada-1</div><div class="vl">Tower — Annex</div><div class="vs">Rotating armor mods (one per day). Transmog system (Armor Synthesis). Essential for unlocking mods you don't have.</div><div class="vc"><span class="chip">Glimmer</span><span class="chip">Legendary Shards</span></div></div>
+<div class="vendor-card"><div class="vi">&#127754;</div><div class="vn">Suraya Hawthorne</div><div class="vl">Tower — Annex Upper</div><div class="vs">Clan XP rewards. Engrams from Clan leveling. Weekly clan bounties for bonus XP.</div><div class="vc"><span class="chip">Clan XP</span><span class="chip">Legendary Shards</span></div></div>
+<div class="vendor-card"><div class="vi">&#128300;</div><div class="vn">Material Exchange (HELM)</div><div class="vl">Tower — HELM</div><div class="vs">Convert planetary materials for upgrade modules and other resources. Essential for upgrading gear.</div><div class="vc"><span class="chip">Various Materials</span><span class="chip">Glimmer</span></div></div>
+</div>
+</div>
+
+<!-- BUILDS TAB -->
+<div class="tab-panel" id="tab-builds">
+<div class="section-header"><div class="section-title"><span class="accent">Build</span> Guides</div><div class="section-sub">Proven builds for each class. Synergy between subclass, fragments, and exotic armor is everything.</div><div class="divider"></div></div>
+<div class="info">&#128295; Build crafting = Subclass + Aspects (2 per subclass) + Fragments (passive modifiers) + Exotic armor that synergizes. Max out your key armor stats.</div>
+<div class="g g-builds">
+
+<div class="build-card"><div class="bh"><div class="bci">&#127919;</div><div><div class="bn">Void Hunter</div><div class="br2">Solo / PvP Invisibility Build</div></div><span class="tag tb mla">Beginner</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Void — Nightstalker</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Vanishing Step (dodge = invisibility)</div><div class="bi">Stylish Executioner (finisher = invis)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Echo of Undermining (grenades weaken)</div><div class="bi">Echo of Obscurity (devour = invis)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Graviton Forfeit (extends invis duration)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Void Hand Cannon</div><div class="bi">Grenade Launcher (energy)</div><div class="bi">Rocket Launcher (power)</div></div>
+<div class="btip">&#128161; Basically permanent invisibility. Go invisible after every kill with Stylish Executioner. Incredibly strong in both PvP and solo PvE.</div>
+</div></div>
+
+<div class="build-card"><div class="bh"><div class="bci">&#128737;&#65039;</div><div><div class="bn">Arc Titan</div><div class="br2">Survivability / Melee Loop</div></div><span class="tag tb mla">Beginner</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Arc — Striker</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Knockout (melee kills = arc surge + heal)</div><div class="bi">Touch of Thunder (improved grenades)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Spark of Resistance (damage resist when surrounded)</div><div class="bi">Spark of Ions (jolted kills = ionic traces)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Heart of Inmost Light (ability use buffs others)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Arc Auto Rifle</div><div class="bi">SMG (energy)</div><div class="bi">Machine Gun (power)</div></div>
+<div class="btip">&#128161; Heart of Inmost Light is the key exotic — every ability use supercharges the others. Near unkillable in PvE.</div>
+</div></div>
+
+<div class="build-card"><div class="bh"><div class="bci">&#9889;</div><div><div class="bn">Solar Warlock</div><div class="br2">Healing / Ability Spam</div></div><span class="tag tb mla">Beginner</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Solar — Dawnblade</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Heat Rises (airborne buffing)</div><div class="bi">Icarus Dash (mid-air dodge)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Ember of Benevolence (healing = buff)</div><div class="bi">Ember of Empyrean (solar kills extend restoration)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Boots of the Assembler (rift spawns sunballs)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Fusion Rifle</div><div class="bi">Pulse Rifle (energy)</div><div class="bi">Exotic Rocket Launcher</div></div>
+<div class="btip">&#128161; Best support build in the game. Restoration buff gives near-constant health regen. Healing Rift + Boots heals your whole fireteam.</div>
+</div></div>
+
+<div class="build-card"><div class="bh"><div class="bci">&#127756;</div><div><div class="bn">Prismatic Hunter</div><div class="br2">Endgame DPS + Survivability</div></div><span class="tag ta mla">Advanced</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Prismatic (unlock via Final Shape campaign)</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Stylish Executioner</div><div class="bi">Threaded Specter (clone distraction)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Facet of Ruin (amplified ignitions)</div><div class="bi">Facet of Dawn (powered melees = radiant)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Wormhusk Crown (dodge = instant health regen)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Khvostov 7G-0X Exotic Auto Rifle</div><div class="bi">The Call (exotic SMG)</div><div class="bi">Rocket + Sword for boss DPS</div></div>
+<div class="btip">&#128161; Most powerful Hunter build. Continuous ability cycling creates constant buffs. Transcendence super deals massive mixed Light + Dark damage.</div>
+</div></div>
+
+<div class="build-card"><div class="bh"><div class="bci">&#128165;</div><div><div class="bn">Void Titan</div><div class="br2">Endgame PvE / Boss Damage</div></div><span class="tag ti mla">Intermediate</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Void — Sentinel</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Bastion (barricade = void overshield)</div><div class="bi">Iron Bastion (barricade blocks grenades)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Echo of Domineering (suppressed = reload)</div><div class="bi">Echo of Remnants (vortex grenades last longer)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Stronghold (sword blocking = damage return)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Void weapon for volatile rounds</div><div class="bi">Linear Fusion Rifle (energy)</div><div class="bi">Sword — Lament Exotic for best DPS</div></div>
+<div class="btip">&#128161; Lament + Stronghold creates incredible self-sustain. This build facetanks through most content and still deals serious boss damage.</div>
+</div></div>
+
+<div class="build-card"><div class="bh"><div class="bci">&#129424;</div><div><div class="bn">Stasis Warlock</div><div class="br2">Crowd Control / Add Clear</div></div><span class="tag ti mla">Intermediate</span></div><div class="bb">
+<div><div class="bst">Subclass</div><div class="bi"><strong>Stasis — Shadebinder</strong></div></div>
+<div><div class="bst">Key Aspects</div><div class="bi">Bleak Watcher (grenade = stasis turrets)</div><div class="bi">Glacial Harvest (shattering = shards)</div></div>
+<div><div class="bst">Fragments</div><div class="bi">Whisper of Shards (shattering boosts grenade recharge)</div><div class="bi">Whisper of Rime (shard pickup = overshield)</div></div>
+<div><div class="bst">Exotic Armor</div><div class="bi"><strong style="color:var(--gold)">Osmiomancy Gloves (2 grenade charges + improved Coldsnap)</strong></div></div>
+<div><div class="bst">Weapons</div><div class="bi">Stasis weapon</div><div class="bi">Wave-frame Grenade Launcher</div><div class="bi">Rocket Launcher</div></div>
+<div class="btip">&#128161; Two turret grenades + constant recharge = ultimate add-clear PvE build. Excellent for any horde-style activity or crowded Lost Sectors.</div>
+</div></div>
+
+</div>
+</div>
+
+<!-- CAMPAIGNS TAB -->
+<div class="tab-panel" id="tab-campaigns">
+<div class="section-header"><div class="section-title"><span class="accent">Campaign</span> Guides</div><div class="section-sub">Every story campaign in Destiny 2 — what order to play them, what to expect, and what you earn.</div><div class="divider"></div></div>
+<div class="info">&#128214; Recommended play order: New Light, then The Witch Queen, then Lightfall, then The Final Shape. Forsaken, Shadowkeep, and Beyond Light are optional but rewarding.</div>
+<div class="accordion">
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127775;</span><span class="an">New Light — A Guardian Rises</span><span class="tag tb">Free — Start Here</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> The free intro campaign set in the Cosmodrome. Every new player starts here. Shaw Han guides you as a newly resurrected Guardian.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> You wake up dead in the Cosmodrome, resurrected by your Ghost. Shaw Han helps you fight back the Fallen, recover your first ship, and reach the Tower to meet the Vanguard.</p><br>
+<p><strong style="color:var(--gold)">Teaches:</strong> Movement, shooting, grenades, supers, how to use the Director, patrol zones, public events, and Lost Sectors.</p><br>
+<p><strong style="color:var(--gold)">Rewards:</strong> Starter blue gear for all slots, your first ship and sparrow. Unlocks the Tower, all free destinations, Strikes, and Crucible. Length: ~1-2 hours.</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127773;</span><span class="an">Forsaken Legacy — Uldren's Revenge</span><span class="tag ti">Forsaken Pack — Recommended</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> The story of Cayde-6's death and your mission for vengeance. Widely considered Destiny 2's most emotional campaign. Included in Legacy Collection.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> Cayde-6 is murdered by Uldren Sov during a prison break in the Tangled Shore. You hunt down the 8 Barons of the Scorn responsible, one by one. The story leads to the Dreaming City — a massive endgame destination with a 3-week curse cycle. Features one of the most iconic moments in franchise history.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Dreaming City, Blind Well activity, Ascendant Challenges, Last Wish Raid, Shattered Throne Dungeon. Length: ~6-8 hours story plus many hours of endgame.</p><br>
+<p><strong style="color:var(--gold)">Why play it:</strong> Even if you skip other old campaigns, play Forsaken. The story is emotional, the Dreaming City is one of Destiny's most beautiful destinations, and the Dreaming City's 3-week curse cycle is one of the most creative designs in the game.</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127761;</span><span class="an">Shadowkeep</span><span class="tag ti">Shadowkeep DLC</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> A horror-themed campaign on the Moon. Introduces Nightmares — manifestations of your greatest fears — and begins the larger Darkness story arc.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> Something has awakened on the Moon. Eris Morn asks for your help investigating. You discover Nightmares given physical form by the Darkness, and begin to sense pyramid ships approaching the solar system.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Moon patrol, Nightmare Hunts, Pit of Heresy Dungeon (free!), Garden of Salvation Raid. Length: ~4-6 hours.</p><br>
+<p><strong style="color:var(--gold)">Rewards:</strong> Moon weapons, Dreambane armor set, Deathbringer Exotic Rocket Launcher (via quest).</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#10052;&#65039;</span><span class="an">Beyond Light</span><span class="tag ti">Beyond Light DLC — Stasis Unlock</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> A pivotal campaign on Europa where you wield the Darkness itself for the first time. Introduces Stasis — the first Darkness subclass. Major story turning point.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> Eramis, a Fallen Kell, has discovered Stasis on Europa and is uniting the Fallen under the Darkness. The Darkness gifts you Stasis power to fight her. You learn the truth about the Bray family's history with the Darkness and the Exo Stranger's true identity.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Stasis subclass for all three classes, Europa patrol, Deep Stone Crypt Raid. Length: ~5-7 hours.</p><br>
+<p><strong style="color:var(--gold)">Rewards:</strong> Europa weapons, Cloudstrike Exotic Sniper (Nightfall drop), stasis aspects and fragments via Europa challenges.</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128081;</span><span class="an">The Witch Queen</span><span class="tag tb">Legacy Collection — PLAY THIS FIRST</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> The best Destiny 2 campaign ever made. Set aboard Savathun's Throne World — a swamp palace of illusions. Introduces weapon crafting. Essential for new players.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> Savathun, the Hive God of Cunning, has stolen the Traveler's Light and given it to her Lucent Hive soldiers — enemies that now wield Guardian powers including Supers and resurrection. You invade her Throne World to uncover how she stole the Light. The campaign has major plot twists that reframe everything you thought you knew about the Traveler and the Darkness. Ends setting up the direct path to The Final Shape.</p><br>
+<p><strong style="color:var(--gold)">Key mechanic:</strong> Lucent Hive enemies use Guardian abilities — you must kill their Ghost after defeating them to prevent resurrection. Introduces weapon crafting: collect red-border Deepsight Resonance weapons to extract their pattern and craft a perfect roll version.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Weapon crafting system, Vow of the Disciple Raid, Wellspring activity, Throne World patrol. Length: ~8-10 hours Normal, ~12-15 hours Legendary.</p><br>
+<p><strong style="color:var(--gold)">Legendary Difficulty Tip:</strong> Play on Legendary if you can. The difficulty is manageable with checkpoints, and you earn a full high-power armor set that skips the early Power Level grind entirely.</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#127756;</span><span class="an">Lightfall</span><span class="tag ti">Legacy Collection — Strand Unlock</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> A high-octane cyberpunk campaign in Neomuna, a secret city on Neptune. Introduces Strand — a grapple-and-web Darkness subclass. More action-focused than Witch Queen.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> The Witness arrives at Neptune with Calus and the Shadow Legion. Neomuna's hidden city is under attack. You work with CloudStriders Nimbus and Rohan to stop Calus and protect the CloudArk (a digital city where Neomunan minds live). The Witness enters the Traveler at the campaign's end — the direct setup for The Final Shape.</p><br>
+<p><strong style="color:var(--gold)">Key mechanic:</strong> Strand's grapple ability is on a short cooldown and transforms movement completely. Tormentor enemies suppress your abilities on hit — dodge away and wait before using abilities again.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Strand subclass for all three classes, Neomuna patrol, Root of Nightmares Raid, Ghosts of the Deep Dungeon. Length: ~5-7 hours.</p><br>
+<p><strong style="color:var(--gold)">Rewards:</strong> Neomuna weapons, Deterministic Chaos Exotic Machine Gun (quest), Quicksilver Storm Exotic Auto Rifle. Legendary difficulty gives a full armor set.</p>
+</div></div>
+
+<div class="ai"><div class="ah"><div class="al"><span class="aico">&#128302;</span><span class="an">The Final Shape</span><span class="tag ta">Final Shape DLC — Prismatic Unlock</span></div><span class="aarrow">&#9660;</span></div><div class="ab">
+<p><strong>What it is:</strong> The climactic conclusion to Destiny 2's 10-year Light and Darkness saga. Set inside the Traveler itself. Considered by many the best campaign in Destiny history. Introduces Prismatic — the most powerful subclass.</p><br>
+<p><strong style="color:var(--gold)">Story:</strong> The Witness has entered the Traveler and is reshaping reality inside it into the Final Shape — a perfect, paused universe with no change or conflict. You and your Ghost enter the Traveler to confront the Witness directly in a surreal landscape made of memories. Iconic characters return for the finale, and multiple story arcs going back to the original Destiny are paid off. One of the most emotional endings in gaming.</p><br>
+<p><strong style="color:var(--gold)">Key mechanic:</strong> Prismatic subclass lets you mix abilities from ALL subclasses simultaneously — Arc, Solar, Void, Stasis, and Strand together. Its unique Transcendence super deals combined Light and Dark damage.</p><br>
+<p><strong style="color:var(--gold)">Unlocks:</strong> Prismatic subclass, Pale Heart patrol, Salvation's Edge Raid, Vesper's Host Dungeon. Length: ~10-14 hours plus extensive post-campaign patrol.</p><br>
+<p><strong style="color:var(--gold)">Rewards:</strong> Pale Heart weapons, Khvostov 7G-0X Exotic Auto Rifle (via Pale Heart secrets), The Navigator Exotic Trace Rifle. Legendary difficulty gives the highest base Power armor set in the game.</p>
+</div></div>
+
+</div>
+<div class="mt24 sub-title">Recommended Play Order</div>
+<div class="step-list">
+<div class="step"><div class="sn">01</div><div><div class="st">New Light (Free)</div><div class="sb">Mandatory. ~1-2 hours. Learn the basics.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">The Witch Queen (Legendary)</div><div class="sb">Best campaign in the game. Teaches weapon crafting. Legendary armor reward jumps your Power Level. ~10-15 hrs.</div><div class="stip">If you only play one paid campaign, make it this one.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Lightfall</div><div class="sb">Unlocks Strand. The grapple mechanic transforms movement. Root of Nightmares is a great first raid. ~5-7 hrs.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="st">The Final Shape</div><div class="sb">Unlocks Prismatic — the most powerful subclass. Concludes the 10-year saga. Play after Witch Queen and Lightfall for full impact. ~10-14 hrs.</div><div class="stip">This is the current endgame destination for most active players.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="st">Beyond Light (Optional)</div><div class="sb">Unlocks Stasis. Europa is a great patrol zone. Play if you want Stasis or love lore. ~5-7 hrs.</div></div></div>
+<div class="step"><div class="sn">06</div><div><div class="st">Forsaken Legacy (Optional)</div><div class="sb">Best story for emotional impact. Dreaming City is worth exploring. Play for lore and the Last Wish raid. ~6-8 hrs.</div></div></div>
+<div class="step"><div class="sn">07</div><div><div class="st">Shadowkeep (Optional)</div><div class="sb">Moon patrol and Pit of Heresy dungeon (free dungeon). Good for lore. ~4-6 hrs.</div></div></div>
+</div>
+</div>
+
+<!-- TITAN SKATING TAB -->
+<div class="tab-panel" id="tab-skating">
+<div class="section-header"><div class="section-title">Titan <span class="accent">Skating</span></div><div class="section-sub">One of Destiny's most beloved movement techniques — Titans can skate across the ground at incredible speed using their Lift jump.</div><div class="divider"></div></div>
+<div class="info">&#127941; Titan Skating exploits the Lift ability's momentum burst to move horizontally instead of vertically. It takes practice but becomes second nature — even casual players use it to traverse maps faster than any other class.</div>
+
+<div class="sub-title">What Is Titan Skating?</div>
+<div class="step-list mb24">
+<div class="step"><div class="sn">01</div><div><div class="st">The Core Mechanic</div><div class="sb">When a Titan activates their Lift ability just as they hit the ground, instead of launching upward they get a horizontal burst of speed. Chaining these bursts creates a "skating" effect across surfaces at extremely high velocity.</div><div class="stip">The timing window is tight but forgiving with practice. It feels like tapping jump very quickly as you land.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="st">Why It's Faster Than Running</div><div class="sb">Normal sprint speed is capped. Titan skating bypasses this cap. Each Lift activation at ground level transfers momentum horizontally, stacking speed. On flat or downhill surfaces you reach extreme velocities no other movement ability matches.</div><div class="stip">Sprint first, then begin skating. The initial sprint velocity feeds into the skating chain.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="st">Strafe and Curve</div><div class="sb">Combine skating with left/right strafe inputs while in the air to curve your path. This lets you navigate corners and curved terrain without slowing down. Skilled players can skate through entire patrol zones without stopping.</div><div class="stip">Look slightly downward while skating — it keeps your trajectory flat and maintains maximum speed.</div></div></div>
+</div>
+
+<div class="sub-title">How to Skate — Step by Step</div>
+<div class="g g3 mb24">
+<div class="card"><div class="ci">1&#65039;&#8419;</div><div class="ct">Equip Strafe Lift</div><div class="cb">Make sure Lift is your jump ability. Strafe Lift gives the most horizontal control and is best for skating. Catapult Lift gives more raw speed but less control.</div></div>
+<div class="card"><div class="ci">2&#65039;&#8419;</div><div class="ct">Sprint First</div><div class="cb">Hold sprint to build initial momentum. Skating chains your existing speed — a running start is always faster than starting from still.</div></div>
+<div class="card"><div class="ci">3&#65039;&#8419;</div><div class="ct">Tap Jump + Lift</div><div class="cb">As you land (or while running), tap jump quickly and immediately activate Lift. The key is minimal air time — almost grazing the ground each cycle.</div></div>
+<div class="card"><div class="ci">4&#65039;&#8419;</div><div class="ct">Chain the Rhythm</div><div class="cb">Land, then immediately jump + Lift again before speed decays. Rhythm: land, jump, Lift, land, jump, Lift. You barely leave the ground each cycle.</div></div>
+<div class="card"><div class="ci">5&#65039;&#8419;</div><div class="ct">Aim Slightly Down</div><div class="cb">Point your camera slightly downward during the skate. This keeps your trajectory flat. Higher = slower. Flatter = faster.</div></div>
+<div class="card"><div class="ci">6&#65039;&#8419;</div><div class="ct">Use Downhill Slopes</div><div class="cb">Gravity amplifies skating speed on downhill terrain dramatically. On steep slopes you can reach speeds that make Hunters and Warlocks envious.</div></div>
+</div>
+
+<div class="sub-title">Technique Examples</div>
+<div class="skate-grid mb24">
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" alt="Titan Skating" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#127941;&lt;/div&gt;&lt;div class=pglbl&gt;Basic Skating Loop&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Basic Ground Skating</div><div class="sgd">The fundamental loop — sprint, tap jump and Lift just as you land, repeat. Notice how barely any height is gained each cycle. The Titan grazes the ground and shoots forward.</div><div class="sgtp">Target: 3-4 skate cycles per second at full speed</div></div>
+</div>
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif" alt="Catapult Lift Skating" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#128640;&lt;/div&gt;&lt;div class=pglbl&gt;Catapult Lift Speed&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Catapult Lift Speed Run</div><div class="sgd">Catapult Lift provides a stronger horizontal impulse each activation — more explosive bursts, higher top speed. Best for straight-line sprinting across open areas.</div><div class="sgtp">Catapult Lift = faster bursts. Strafe Lift = more turning control.</div></div>
+</div>
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/xT9IgG50Lg7russbD6/giphy.gif" alt="Downhill Skating" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#9971;&#65039;&lt;/div&gt;&lt;div class=pglbl&gt;Downhill Amplification&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Downhill Slope Amplification</div><div class="sgd">Gravity assists each Lift burst when skating downhill. Speed builds exponentially. On steep slopes you barely need to press anything — momentum carries you. Staple in endgame speedrunning.</div><div class="sgtp">The Cosmodrome has ideal long downhill runs for practice</div></div>
+</div>
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Strafe Cornering" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#8617;&#65039;&lt;/div&gt;&lt;div class=pglbl&gt;Strafe Cornering&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Strafe Lift Cornering</div><div class="sgd">Using Strafe Lift, hold a strafe direction during the Lift burst to curve your path. Navigate corners and corridors without slowing down — essential for strikes and patrol zones.</div><div class="sgtp">Hold left or right strafe during the Lift burst to curve your path</div></div>
+</div>
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/3oriO13KTkzPwTykp2/giphy.gif" alt="Skating Melee" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#128074;&lt;/div&gt;&lt;div class=pglbl&gt;Combat Skating&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Combat Skating — Melee Approach</div><div class="sgd">Skate toward an enemy and land a melee at full speed. The approach velocity makes you harder to track in PvP and the hit deals high damage. Classic aggressive Titan playstyle.</div><div class="sgtp">Combine with Knockout (Arc Titan) for a melee that heals you and grants arc surge</div></div>
+</div>
+<div class="skate-card">
+<div class="sgw"><img src="https://media.giphy.com/media/l0HlKrB02QY0f1mbm/giphy.gif" alt="Raid Skating" onerror="this.parentNode.innerHTML='&lt;div class=sgph&gt;&lt;div class=pgico&gt;&#128293;&lt;/div&gt;&lt;div class=pglbl&gt;Raid Speed Tech&lt;/div&gt;&lt;/div&gt;'"></div>
+<div class="sgc"><div class="sgt">Raid and Strike Speed Tech</div><div class="sgd">In endgame content, skating is used to skip trash encounters, rush objectives, and keep up with faster teammates. Many raid speedrun records are built around coordinated Titan skating between encounters.</div><div class="sgtp">Vault of Glass opening encounter has a long flat run — perfect for skating practice</div></div>
+</div>
+</div>
+
+<div class="sub-title">Advanced Techniques</div>
+<div class="g g2 mb24">
+<div class="card"><div class="ci">&#128260;</div><div class="ct">Superglide</div><div class="cb">Activating Barricade (class ability) at the exact same frame as a jump sends Titans flying at absurd speed. Frame-perfect timing — more of a showoff trick than reliable travel, but insanely fast when it lands.</div></div>
+<div class="card"><div class="ci">&#128168;</div><div class="ct">Eager Edge Sword Skating</div><div class="cb">Swinging a sword with the Eager Edge perk while skating adds a massive burst of speed. Swords like The Other Half with Eager Edge are meta for maximum movement speed in any activity.</div></div>
+<div class="card"><div class="ci">&#127952;</div><div class="ct">Bunny Hopping</div><div class="cb">Even without Lift, jumping at the exact moment you land preserves momentum on flat ground. Useful when Lift is on cooldown between skate chains to maintain as much speed as possible.</div></div>
+<div class="card"><div class="ci">&#127937;</div><div class="ct">Patrol Zone Racing</div><div class="cb">Veteran Titans often skate the full length of patrol zones faster than other classes can sprint. It's a genuine source of class pride — Titans are the fastest ground-traversal class in the game.</div></div>
+</div>
+<div class="info">&#127918; <strong>Xbox Controller Tip:</strong> The skate inputs are Jump (A button) + Class Ability (B button) in rapid succession. Some players use controller paddles for easier access. Practice the timing in a low-pressure patrol zone first.</div>
+</div>
+
+<!-- CHARACTERS TAB -->
+<div class="tab-panel" id="tab-characters">
+<div class="section-header"><div class="section-title"><span class="accent">Character</span> Database</div><div class="section-sub">Look up any character from Destiny 1 or Destiny 2. Powered by AI — type any name and get a full lore profile.</div><div class="divider"></div></div>
+<div class="char-wrap">
+<div class="warn">&#128218; Covers characters from both Destiny 1 and Destiny 2 — Vanguard leaders, raid bosses, alien warlords, Ghosts, and lore-only figures. <strong>May contain story spoilers.</strong></div>
+<div class="irow">
+<input class="ibox" id="charInput" type="text" placeholder="Enter a character name (e.g. Cayde-6, Savathun, Oryx, Drifter...)">
+<button class="cbtn" id="charBtn" onclick="lookupCharacter()">Look Up</button>
+</div>
+<div class="qbtns">
+<span style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);align-self:center;margin-right:4px">Quick:</span>
+<button class="qbtn" onclick="ql('Cayde-6')">Cayde-6</button>
+<button class="qbtn" onclick="ql('Zavala')">Zavala</button>
+<button class="qbtn" onclick="ql('Ikora Rey')">Ikora Rey</button>
+<button class="qbtn" onclick="ql('Savathun')">Savathun</button>
+<button class="qbtn" onclick="ql('Oryx')">Oryx</button>
+<button class="qbtn" onclick="ql('The Drifter')">The Drifter</button>
+<button class="qbtn" onclick="ql('Eris Morn')">Eris Morn</button>
+<button class="qbtn" onclick="ql('Rasputin')">Rasputin</button>
+<button class="qbtn" onclick="ql('The Witness')">The Witness</button>
+<button class="qbtn" onclick="ql('Saint-14')">Saint-14</button>
+<button class="qbtn" onclick="ql('Crow')">Crow</button>
+<button class="qbtn" onclick="ql('Osiris')">Osiris</button>
+</div>
+</div>
+<div class="cresult" id="charResult"></div>
+</div>
+
+</div><!-- end .content -->
+</div><!-- end .app -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelector('[data-tab="' + id + '"]').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.nav-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() { showTab(this.dataset.tab); });
+});
+
+document.querySelectorAll('.ah').forEach(function(hdr) {
+  hdr.addEventListener('click', function() {
+    var item = this.closest('.ai');
+    var wasOpen = item.classList.contains('open');
+    this.closest('.accordion').querySelectorAll('.ai').forEach(function(i) { i.classList.remove('open'); });
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+document.getElementById('charInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') lookupCharacter();
+});
+
+function ql(name) {
+  document.getElementById('charInput').value = name;
+  lookupCharacter();
+}
+
+async function lookupCharacter() {
+  var name = document.getElementById('charInput').value.trim();
+  if (!name) return;
+  var btn = document.getElementById('charBtn');
+  var result = document.getElementById('charResult');
+  btn.disabled = true;
+  result.className = 'cresult vis';
+  result.innerHTML = '<div class="cload"><div class="spin"></div>Scanning the Grimoire...</div>';
+  var prompt = 'You are a Destiny lore expert. For the character named "' + name + '", write a lore profile as HTML (no markdown, no code fences). Include: h2 with their name, div class="crole" with their title/role, then p tags covering Species and Allegiance, First Appearance, Overview (2-3 sentences), Full Story (3-5 sentences including their fate), Key Relationships, a Notable Quote in quotes, and their Legacy. If they are not a Destiny character, say so with h2 Unknown Entity and a div class="crole" saying Not Found in Grimoire.';
+  try {
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    var data = await res.json();
+    result.innerHTML = (data.content && data.content[0]) ? data.content[0].text : '<p>No data returned.</p>';
+  } catch(e) {
+    result.innerHTML = '<p style="color:var(--red)">Connection failed. Please try again.</p>';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
